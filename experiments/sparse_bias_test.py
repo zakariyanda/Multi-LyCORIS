@@ -25,13 +25,16 @@ OUT_CH = 1280
 LORA_RANK = 32
 SIZE = 32
 
-conv_orig = nn.Conv2d(IN_CH, OUT_CH, 3, 1, 1, bias=False)
+conv_orig = nn.Conv2d(IN_CH, OUT_CH, 3, 1, 1, bias=False).cuda()
 conv_orig.weight = nn.Parameter(
-    (torch.randn(OUT_CH, LORA_RANK*2) @ torch.randn(LORA_RANK*2, IN_CH*9) * 0.05).reshape(conv_orig.weight.shape)
+    (torch.randn(OUT_CH, LORA_RANK*2) 
+     @ torch.randn(LORA_RANK*2, IN_CH*9) 
+     * 0.05
+     ).reshape(conv_orig.weight.shape).cuda()
 )
-conv_rebd = nn.Conv2d(IN_CH, OUT_CH, 3, 1, 1, bias=False)
+conv_rebd = nn.Conv2d(IN_CH, OUT_CH, 3, 1, 1, bias=False).cuda()
 
-extract_a, extract_b, diff = extract_conv(conv_orig.weight, 'fixed', LORA_RANK)
+extract_a, extract_b, diff = extract_conv(conv_orig.weight, 'fixed', LORA_RANK, 'cuda')
 out_weight = extract_b.reshape(OUT_CH, -1) @ extract_a.reshape(LORA_RANK, -1)
 out_weight = out_weight.reshape(conv_orig.weight.shape)
 
