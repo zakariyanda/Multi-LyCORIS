@@ -8,9 +8,9 @@ plugin_unet:
   lokr:
     _target_: lycoris.hcp.LokrBlock.wrap_model
     _partial_: True
-    lr: 5e-4
+    lr: 1e-4
     dim: 10000
-    alpha: 1
+    alpha: 0
     factor: 8
     layers:
       - 're:.*\.attn.?$'
@@ -21,9 +21,9 @@ plugin_TE:
   lokr:
     _target_: lycoris.hcp.LokrBlock.wrap_model
     _partial_: True
-    lr: 5e-4
+    lr: 1e-4
     dim: 10000
-    alpha: 1
+    alpha: 0
     factor: 8
     layers:
       - 're:.*self_attn$'
@@ -34,6 +34,7 @@ tokenizer_pt:
   train: null
 
 train:
+  train_steps: 100
   gradient_accumulation_steps: 1
   save_step: 100
 
